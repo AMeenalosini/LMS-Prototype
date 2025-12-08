@@ -27,17 +27,6 @@ const client = new pg.Client({
 /** Step 2: Create Database Tables **/
 const createTables = async()=> {
   const SQL = `
-        DROP TABLE IF EXISTS student_assignments;
-        DROP TABLE IF EXISTS assignments;
-        DROP TABLE IF EXISTS users;
-        DROP TABLE IF EXISTS classes;
-        DROP TABLE IF EXISTS students;
-        
-        
-        DROP TYPE IF EXISTS user_role;
-        DROP TYPE IF EXISTS assignment_status;
-        DROP TYPE IF EXISTS student_assignment_status;
-
         CREATE TYPE user_role AS ENUM ('teacher', 'student', 'admin');
   
 
