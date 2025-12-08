@@ -29,11 +29,11 @@ const {
 
 const express = require('express');
 const morgan = require("morgan");
-//const cors = require("cors");
+const cors = require("cors");
 
 const app = express();
 app.use(express.json());
-//app.use(express.cors());
+app.use(cors());
 
 client.connect();
 
@@ -44,9 +44,9 @@ app.use(morgan("dev"));
 app.use(express.json());
 
 // For deployment: Serve static files 
-//const path = require('path');
-//app.get('/', (req, res)=> res.sendFile(path.join(__dirname, '../client/dist/index.html')));
-//app.use('/assets', express.static(path.join(__dirname, '../client/dist/assets'))); 
+const path = require('path');
+app.get('/', (req, res)=> res.sendFile(path.join(__dirname, '../client/dist/index.html')));
+app.use('/assets', express.static(path.join(__dirname, '../client/dist/assets'))); 
 
 
 // Middleware to validate if a user is logged in using JWT
